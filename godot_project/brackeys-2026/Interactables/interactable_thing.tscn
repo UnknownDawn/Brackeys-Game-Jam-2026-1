@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://di6j2v0h83ddh"]
+
+[ext_resource type="Texture2D" uid="uid://duv7bs54abx58" path="res://icon.svg" id="1_05std"]
+[ext_resource type="Script" uid="uid://bd0om1vnx1pbw" path="res://Interactables/interactable_thing.gd" id="1_j7st6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j7st6"]
+cull_mode = 2
+albedo_texture = ExtResource("1_05std")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qbc10"]
+size = Vector2(5, 5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_j7st6"]
+radius = 3.4555213
+
+[node name="InteractableThing" type="Node3D" unique_id=671289892]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1746395678]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_j7st6")
+mesh = SubResource("PlaneMesh_qbc10")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1669102925 groups=["interactable", "talking"]]
+script = ExtResource("1_j7st6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1225629585]
+shape = SubResource("SphereShape3D_j7st6")

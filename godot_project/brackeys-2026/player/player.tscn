@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://cgtwtdhg53hyx"]
+
+[ext_resource type="Script" uid="uid://82aqtmu03k8v" path="res://player/player.gd" id="1_43ss7"]
+[ext_resource type="Texture2D" uid="uid://dfcqy63cix86w" path="res://player/text_box.png" id="2_onrkg"]
+[ext_resource type="AudioStream" uid="uid://cj1qtd2vyamvx" path="res://player/pop_sfx.mp3" id="3_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://bbg2ym5ym1mnv" path="res://player/walking_snow.mp3" id="5_sweqy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wydro"]
+radius = 1.28613
+height = 7.16676
+
+[node name="Player" type="CharacterBody3D" unique_id=2026076498]
+script = ExtResource("1_43ss7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1429223303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.65952, 0)
+shape = SubResource("CapsuleShape3D_wydro")
+
+[node name="Head" type="Node3D" parent="." unique_id=2029451090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.67939, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=956239981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.41733, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=287724918]
+target_position = Vector3(0, 0, -9)
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Container" type="Sprite2D" parent="." unique_id=190014966]
+visible = false
+position = Vector2(588, 506.25)
+texture = ExtResource("2_onrkg")
+
+[node name="Dialouge" type="RichTextLabel" parent="Container" unique_id=1381083098]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -556.5
+offset_top = -251.0
+offset_right = -10.5
+offset_bottom = -99.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.631373)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "Dialouge Container"
+scroll_active = false
+
+[node name="ParentOfDialouge" type="Control" parent="." unique_id=1515126285]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+
+[node name="OptionA" type="Sprite2D" parent="ParentOfDialouge" unique_id=1732343497]
+modulate = Color(0.295, 0.393333, 0.59, 0.505882)
+position = Vector2(590, 492)
+scale = Vector2(0.966725, 0.193571)
+texture = ExtResource("2_onrkg")
+
+[node name="Dialouge" type="RichTextLabel" parent="ParentOfDialouge/OptionA" unique_id=2114070147]
+top_level = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -251.0
+offset_top = -173.0
+offset_right = 295.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.631373)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "Option A"
+scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="ParentOfDialouge/OptionA" unique_id=174465234]
+offset_left = -286.0
+offset_top = -88.0
+offset_right = 288.0
+offset_bottom = 77.0
+metadata/_edit_use_anchors_ = true
+
+[node name="OptionB" type="Sprite2D" parent="ParentOfDialouge" unique_id=1414008177]
+modulate = Color(0.295, 0.393333, 0.59, 0.505882)
+position = Vector2(590, 529.938)
+scale = Vector2(0.966725, 0.193571)
+texture = ExtResource("2_onrkg")
+
+[node name="Dialouge" type="RichTextLabel" parent="ParentOfDialouge/OptionB" unique_id=1746126140]
+top_level = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -134.0
+offset_right = 296.0
+offset_bottom = -101.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.631373)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "Option B"
+scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="ParentOfDialouge/OptionB" unique_id=168139940]
+offset_left = -284.466
+offset_top = -82.334
+offset_right = 289.534
+offset_bottom = 82.666
+metadata/_edit_use_anchors_ = true
+
+[node name="OptionC" type="Sprite2D" parent="ParentOfDialouge" unique_id=273441817]
+modulate = Color(0.295, 0.393333, 0.59, 0.505882)
+position = Vector2(590, 570)
+scale = Vector2(0.966725, 0.205)
+texture = ExtResource("2_onrkg")
+
+[node name="Dialouge" type="RichTextLabel" parent="ParentOfDialouge/OptionC" unique_id=20396521]
+top_level = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -249.0
+offset_top = -95.0
+offset_right = 297.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.631373)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "(Leave)"
+scroll_active = false
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="ParentOfDialouge/OptionC" unique_id=1194338216]
+offset_left = -284.466
+offset_top = -82.9268
+offset_right = 289.534
+offset_bottom = 82.0732
+metadata/_edit_use_anchors_ = true
+
+[node name="Interact" type="RichTextLabel" parent="." unique_id=69609966]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -146.0
+offset_top = -144.0
+offset_right = 150.0
+offset_bottom = -75.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.631373)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+text = "[center]E) Interact"
+scroll_active = false
+
+[node name="DialougeLetterTimer" type="Timer" parent="." unique_id=234373932]
+wait_time = 0.2
+autostart = true
+
+[node name="PopSFXTimer" type="Timer" parent="." unique_id=1719929965]
+wait_time = 0.05
+autostart = true
+
+[node name="PopSFX" type="AudioStreamPlayer" parent="." unique_id=782300323]
+stream = ExtResource("3_i3pqv")
+pitch_scale = 0.7
+max_polyphony = 7
+
+[node name="Footstep" type="AudioStreamPlayer" parent="." unique_id=933942893]
+stream = ExtResource("5_sweqy")
+volume_db = -80.0
+
+[connection signal="pressed" from="ParentOfDialouge/OptionA/Button" to="." method="_dialouge_option_A_clicked"]
+[connection signal="pressed" from="ParentOfDialouge/OptionB/Button" to="." method="_dialouge_option_B_clicked"]
+[connection signal="pressed" from="ParentOfDialouge/OptionC/Button" to="." method="_dialouge_option_C_clicked"]
+[connection signal="timeout" from="DialougeLetterTimer" to="." method="_dialouge_timer_timeout"]
+[connection signal="timeout" from="PopSFXTimer" to="." method="_on_pop_sfx_timer_timeout"]
