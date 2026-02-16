@@ -13,7 +13,12 @@ config_version=5
 config/name="Brackeys 2026"
 run/main_scene="uid://dvbeot3s5tths"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/image="uid://d4buostexws1x"
+config/icon="uid://d4buostexws1x"
+
+[display]
+
+window/stretch/mode="canvas_items"
 
 [file_customization]
 
